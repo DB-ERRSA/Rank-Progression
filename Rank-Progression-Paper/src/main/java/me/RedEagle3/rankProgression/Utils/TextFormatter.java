@@ -1,6 +1,7 @@
 package me.RedEagle3.rankProgression.Utils;
 
 import me.RedEagle3.rankProgression.Managers.RankManager;
+import me.RedEagle3.rankProgression.Models.RankMilestone;
 
 public class TextFormatter {
 
@@ -16,8 +17,20 @@ public class TextFormatter {
     }
 
     public static String getRankPrintLine(RankManager rankManager, int rankIndex) {
-        String color = TextFormatter.color(rankManager.getRank(rankIndex).getColor());
-        String name = TextFormatter.capitalize(rankManager.getRank(rankIndex).getRankName());
+
+        if (rankIndex < 0) {
+            return "§7[§fUnranked§7]";
+        }
+
+        RankMilestone rank = rankManager.getRank(rankIndex);
+
+        if (rank == null) {
+            return "§7[§fUnknown§7]";
+        }
+
+        String color = TextFormatter.color(rank.getColor());
+        String name = TextFormatter.capitalize(rank.getRankName());
+
         return "§7[" + color + name + "§7]";
     }
 }
